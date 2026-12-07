@@ -4,12 +4,20 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#050608" />
-  <meta name="description" content="YAIZA IMPERIAL: tecnología, IA, apps, gaming, formación y noticias." />
-  <title>YAIZA IMPERIAL — El futuro empieza aquí</title>
+  <meta name="description" content="YAIZA IMPERIAL: tecnología, IA, apps, gaming, formación y noticias." />  <title>YAIZA IMPERIAL — El futuro empieza aquí</title>
+  <link rel="canonical" href="https://javiernaranjo1979-coder.github.io/yaiza-imperial/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="YAIZA IMPERIAL — El futuro empieza aquí" />
+  <meta property="og:description" content="Tecnología, inteligencia artificial, apps, gaming, formación, radio y noticias conectadas con YAIZA.ART.BLOG." />
+  <meta property="og:url" content="https://javiernaranjo1979-coder.github.io/yaiza-imperial/" />
+  <meta property="og:image" content="https://javiernaranjo1979-coder.github.io/yaiza-imperial/hero-art.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="YAIZA IMPERIAL — El futuro empieza aquí" />
+  <meta name="twitter:description" content="Tecnología, inteligencia artificial, apps, gaming, formación, radio y noticias conectadas con YAIZA.ART.BLOG." />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="stylesheet" href="styles.css" />
-</head>
-<body>
+</head><body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
   <header class="topbar wrap">
     <div class="socials" aria-label="Redes sociales"><span aria-hidden="true">▶</span><span aria-hidden="true">♪</span><span aria-hidden="true">◎</span><span aria-hidden="true">𝕏</span><span aria-hidden="true">◉</span></div>
     <a class="community-pill" href="#comunidad"><span>♧</span><span><b>Comunidad</b><small>Muro local · vista previa</small></span></a>
@@ -22,7 +30,8 @@
     <a class="active" href="#inicio">⌂ <span>INICIO</span></a><a href="#noticias">▤ <span>NOTICIAS</span></a><a href="#academias" data-category="ACADEMIAS">♧ <span>ACADEMIAS</span></a><a href="#apple" data-category="APPLE">● <span>APPLE⌄</span></a><a href="#android" data-category="ANDROID">▣ <span>ANDROID⌄</span></a><a href="#pc" data-category="PC">▣ <span>PC⌄</span></a><a href="#ia" data-category="IA">◉ <span>IA</span></a><a href="#noticias" data-category="CIBERSEGURIDAD">⬡ <span>CIBERSEGURIDAD</span></a><a href="#noticias" data-category="FÚTBOL">⚽ <span>FÚTBOL</span></a><a href="#radio">♫ <span>REMEMBER</span></a><a href="#yaiza-blog">▤ <span>YAIZA.ART.BLOG</span></a>
   </nav>
 
-  <main id="inicio" class="wrap">
+  <main id="contenido" class="wrap">
+    <h1 class="visually-hidden">YAIZA IMPERIAL: tecnología, inteligencia artificial, radio y comunidad</h1>
     <section class="hero" aria-label="YAIZA IMPERIAL, el futuro empieza aquí">
       <img src="hero-art.jpg" alt="Fénix a la izquierda, protagonista humana al centro y tigre blanco a la derecha" />
     </section>
@@ -45,7 +54,7 @@
 
     <section class="bottom-grid">
       <article class="panel rincón"><header><span>▶</span><h2>El Rincón de Javi 🔥</h2></header><div class="creator"><div class="round-logo">🔥<b>RINCÓN<br/>DE JAVI</b></div><div><strong>@elrincondejaviYT</strong><a class="button" href="https://youtube.com/@elrincondejaviyt">Ver canal en YouTube ↗</a></div></div></article>
-      <article class="panel headlines"><header><span>▣</span><h2>Noticias destacadas</h2><select id="news-filter" aria-label="Filtrar noticias"><option value="TODAS">Todas</option><option>APPLE</option><option>ANDROID</option><option>PC</option><option>GAMING</option><option>IA</option><option>CIBERSEGURIDAD</option><option>FÚTBOL</option><option>REMEMBER</option><option>ACADEMIAS</option><option>NOTICIAS</option></select></header><div class="story-list" id="news-list" aria-live="polite"></div></article>
+      <article class="panel headlines"><header><span>▣</span><h2>Noticias destacadas</h2><button class="refresh-news" id="refresh-news" type="button" aria-label="Actualizar noticias desde YAIZA.ART.BLOG">↻ Actualizar</button><select id="news-filter" aria-label="Filtrar noticias"><option value="TODAS">Todas</option><option>APPLE</option><option>ANDROID</option><option>PC</option><option>GAMING</option><option>IA</option><option>CIBERSEGURIDAD</option><option>FÚTBOL</option><option>REMEMBER</option><option>ACADEMIAS</option><option>NOTICIAS</option></select></header><div class="story-list" id="news-list" aria-live="polite"></div></article>
       <article class="panel blog" id="yaiza-blog"><header><span>▤</span><h2>YAIZA.ART.BLOG</h2></header><p>El archivo de artículos y academias que ya estás publicando en tu web.</p><div class="blog-actions"><a class="button" href="https://yaiza.art.blog/">PORTADA ↗</a><a class="button" href="https://yaiza.art.blog/academia/">ACADEMIAS ↗</a><a class="button" href="https://yaiza.art.blog/blog/">TODAS LAS PUBLICACIONES ↗</a></div><div class="blog-categories"><a href="https://yaiza.art.blog/category/academia-iphone/">Apple</a><a href="https://yaiza.art.blog/category/apps/">Apps</a><a href="https://yaiza.art.blog/category/juegos/">Juegos</a><a href="https://yaiza.art.blog/category/%F0%9F%93%82-inteligencia-artificial/">IA</a><a href="https://yaiza.art.blog/category/futbol/">Fútbol</a><a href="https://yaiza.art.blog/category/musica-remember/">Remember</a></div><h3>Últimas publicaciones</h3><div id="yaiza-posts" class="yaiza-posts" aria-live="polite"><p class="local-note">Cargando publicaciones públicas…</p></div></article>
     </section>
     <footer>YAIZA IMPERIAL <span>·</span> Tecnología, IA, apps, gaming, formación y noticias</footer>
