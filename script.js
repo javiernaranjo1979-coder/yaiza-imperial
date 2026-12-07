@@ -11,8 +11,10 @@ const defaults={news:window.YAIZA_NEWS||[],stations:[
 function readState(){try{return {...defaults,...JSON.parse(localStorage.getItem(STORE_KEY)||'{}')}}catch{return {...defaults}}}
 let state=readState();
 let remoteNews=[];
-const byId=id=>document.getElementById(id);
-const save=()=>{try{localStorage.setItem(STORE_KEY,JSON.stringify(state));return true}catch{const note=byId('storage-note');if(note)note.textContent='El navegador no permite guardar en este modo. Abre la página desde un alojamiento web seguro para conservar los cambios.';return false}};
+const byId=id=>document.getElementById(id);const save=()=>{try{localStorage.setItem(STORE_KEY,JSON.stringify(state));return true}catch{const note=byId('storage-note');if(note)note.textContent='El navegador no permite guardar en este modo. Abre la página desde un alojamiento web seguro para conservar los cambios.';return false}};
+const sampleCount=Array.isArray(state.news)?state.news.length:0;
+state.news=(Array.isArray(state.news)?state.news:[]).filter(item=>!(/^ejemplo:/i.test(item?.title||'')&&item?.content==='Contenido de demostración. Sustitúyelo por tu artículo desde el botón de gestión.'));
+if(state.news.length!==sampleCount)save();
 const safeUrl=value=>{try{const u=new URL(value);return u.protocol==='https:'?u.href:''}catch{return ''}};
 const imageStyles=['phone','apps','game','ai-img'];
 
@@ -29,8 +31,9 @@ function makeNewsCard(article){
 }
 function renderNews(){
   const list=byId('news-list');if(!list)return;list.replaceChildren();
-  const filter=byId('news-filter')?.value||'TODAS';
-  [...remoteNews,...(state.news||[])].filter(item=>filter==='TODAS'||item.category===filter).forEach(item=>list.append(makeNewsCard(item)));
+  const filter=byId('news-filter')?.value||'TODAS';  const stories=[...remoteNews,...(state.news||[])].filter(item=>filter==='TODAS'||item.category===filter);
+  stories.forEach(item=>list.append(makeNewsCard(item)));
+  if(!stories.length){const empty=document.createElement('p');empty.className='news-empty';empty.textContent=filter==='TODAS'?'Publica en YAIZA.ART.BLOG y tus noticias aparecerán aquí.':'Todavía no hay publicaciones en esta sección.';list.append(empty)}
   const managed=byId('managed-articles');if(!managed)return;managed.replaceChildren();
   state.news.forEach((item,index)=>{
     const row=document.createElement('div');row.className='managed-row';
@@ -92,7 +95,7 @@ function youtubeId(value){
 async function loadYaizaPosts(){
   const target=byId('yaiza-posts');if(!target)return;
   try{
-    const response=await fetch('https://public-api.wordpress.com/wp/v2/sites/yaiza.art.blog/posts?per_page=12&_embed=1',{headers:{Accept:'application/json'}});
+    const response=await fetch('https://public-api.wordpress.com/wp/v2/sites/yaiza.art.blog/posts?per_page=12&_embed=1',{headers:{Accept:'application/json'},cache:'no-store'});
     if(!response.ok)throw new Error('Publicaciones no disponibles');
     const posts=await response.json();target.replaceChildren();
     remoteNews=posts.map(post=>{
@@ -142,7 +145,7 @@ byId('article-form')?.addEventListener('submit',event=>{
   delete form.dataset.editIndex;const saved=save();form.reset();form.querySelector('button').textContent='Añadir contenido';byId('storage-note').textContent=saved?'Contenido guardado en este navegador. Para publicarlo en internet, habrá que conectarlo al gestor de la web.':'Contenido añadido a esta sesión, pero el navegador no permite guardarlo de forma persistente.';const filter=byId('news-filter');if(filter)filter.value=item.category;renderNews();
 });
 byId('reader-close')?.addEventListener('click',()=>byId('article-reader').close());
-byId('news-filter')?.addEventListener('change',renderNews);
+byId('news-filter')?.addEventListener('change',renderNews);byId('refresh-news')?.addEventListener('click',event=>{const button=event.currentTarget;button.disabled=true;button.textContent='Cargando…';loadYaizaPosts().finally(()=>{button.disabled=false;button.textContent='↻ Actualizar'})});
 document.querySelectorAll('[data-category]').forEach(link=>link.addEventListener('click',event=>{
   event.preventDefault();const category=link.dataset.category;const filter=byId('news-filter');if(filter){filter.value=category;renderNews()}
   byId('noticias')?.scrollIntoView({behavior:'smooth',block:'center'});
