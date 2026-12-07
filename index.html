@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#050608" />
+  <meta name="description" content="YAIZA IMPERIAL: tecnología, IA, apps, gaming, formación y noticias." />
+  <title>YAIZA IMPERIAL — El futuro empieza aquí</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar wrap">
+    <div class="socials" aria-label="Redes sociales"><span aria-hidden="true">▶</span><span aria-hidden="true">♪</span><span aria-hidden="true">◎</span><span aria-hidden="true">𝕏</span><span aria-hidden="true">◉</span></div>
+    <a class="community-pill" href="#comunidad"><span>♧</span><span><b>Comunidad</b><small>Muro local · vista previa</small></span></a>
+    <a class="brand" href="#inicio"><span>YAIZA</span> <strong>IMPERIAL</strong><small>TECNOLOGÍA · IA · APPS · GAMING · FORMACIÓN · NOTICIAS</small></a>
+    <div class="radio-mini"><span class="headphones">♬</span><span><b>Radio Online</b><small class="wave">▂▅▃▇▅▂▆▃▇▅</small></span><button id="header-radio-play" class="play" aria-label="Reproducir radio">▶</button><button id="header-radio-toggle" class="toggle off" aria-label="Activar radio">OFF</button></div>
+    <div class="actions"><button id="manage-open" class="manage-open" aria-label="Gestionar contenido" title="Gestionar contenido">⚙</button><a href="#noticias" aria-label="Ir a noticias">♧</a></div>
+  </header>
+
+  <nav class="nav wrap" aria-label="Navegación principal">
+    <a class="active" href="#inicio">⌂ <span>INICIO</span></a><a href="#noticias">▤ <span>NOTICIAS</span></a><a href="#academias" data-category="ACADEMIAS">♧ <span>ACADEMIAS</span></a><a href="#apple" data-category="APPLE">● <span>APPLE⌄</span></a><a href="#android" data-category="ANDROID">▣ <span>ANDROID⌄</span></a><a href="#pc" data-category="PC">▣ <span>PC⌄</span></a><a href="#ia" data-category="IA">◉ <span>IA</span></a><a href="#noticias" data-category="CIBERSEGURIDAD">⬡ <span>CIBERSEGURIDAD</span></a><a href="#noticias" data-category="FÚTBOL">⚽ <span>FÚTBOL</span></a><a href="#radio">♫ <span>REMEMBER</span></a><a href="#yaiza-blog">▤ <span>YAIZA.ART.BLOG</span></a>
+  </nav>
+
+  <main id="inicio" class="wrap">
+    <section class="hero" aria-label="YAIZA IMPERIAL, el futuro empieza aquí">
+      <img src="hero-art.jpg" alt="Fénix a la izquierda, protagonista humana al centro y tigre blanco a la derecha" />
+      <div class="hero-caption"><span>YAIZA <b>IMPERIAL</b></span><small>EL FUTURO EMPIEZA AQUÍ</small></div>
+    </section>
+
+    <section class="tiles" aria-label="Secciones destacadas">
+      <a id="ia" class="tile tile-ai" href="#imperial-ia"><div class="tile-art toucan">◉</div><div><h2>IMPERIAL <em>IA</em></h2><p>Inteligencia Artificial, herramientas y automatizaciones</p></div><b class="arrow">›</b></a>
+      <a id="apple" class="tile" href="#noticias" data-category="APPLE"><div class="tile-art apple">●</div><h2>APPLE</h2><p>Apps, juegos, iPhone, Watch y más</p><b class="arrow">›</b></a>
+      <a id="android" class="tile" href="#noticias" data-category="ANDROID"><div class="tile-art android">◉</div><h2>ANDROID</h2><p>Apps, juegos, trucos y más</p><b class="arrow">›</b></a>
+      <a id="pc" class="tile" href="#noticias" data-category="PC"><div class="tile-art pc">▣</div><h2>PC</h2><p>Programas, hardware, juegos y más</p><b class="arrow">›</b></a>
+      <a id="gaming" class="tile" href="#noticias" data-category="GAMING"><div class="tile-art gaming">🎮</div><h2>GAMING</h2><p>Videojuegos, análisis y novedades</p><b class="arrow">›</b></a>
+      <a id="academias" class="tile" href="#noticias" data-category="ACADEMIAS"><div class="tile-art academy">✦</div><h2>ACADEMIAS</h2><p>Aprende paso a paso con nuestras guías</p><b class="arrow">›</b></a>
+    </section>
+
+    <section class="modules">
+      <article id="comunidad" class="panel community"><header><span>♧</span><h2>Comunidad YAIZA IMPERIAL</h2><b class="live">●</b></header><p class="local-note">Muro de prueba: los mensajes se guardan solo en este navegador.</p><div id="community-messages"></div><form class="message-form"><input aria-label="Escribe un mensaje" maxlength="180" placeholder="Escribe un mensaje…" /><button aria-label="Publicar mensaje">➤</button></form></article>
+      <article id="imperial-ia" class="panel ask"><header><span>✦</span><h2>Pregunta a <em>IMPERIAL IA</em></h2></header><form class="ask-form"><input aria-label="Buscar en YAIZA.ART.BLOG" placeholder="Busca artículos y guías…" maxlength="120" /><button aria-label="Buscar en YAIZA.ART.BLOG">➤</button></form><p id="ai-status" class="local-note">Busca artículos públicos de YAIZA.ART.BLOG con sus fuentes. La respuesta generativa de Imperial IA aún requiere conexión.</p><div id="ai-results" class="ai-results" aria-live="polite"></div><div class="trust"><span>◎<small>Búsqueda<br/>en el blog</small></span><span>▤<small>Enlaces<br/>a las fuentes</small></span><span>⬡<small>IA generativa<br/>pendiente</small></span></div></article>
+      <article id="radio" class="panel radio"><header><span>♬</span><h2>Radio Online</h2><button id="radio-toggle" class="toggle off" aria-label="Activar radio">OFF</button></header><div class="bigwave">▂▅▃▇▅▂▆▃▇▅▂▆▃▇▅</div><button id="radio-play" class="round-play" aria-label="Reproducir">▶</button><label for="station">Elige tu emisora</label><select id="station"><option value="">Cargando emisoras…</option></select><div class="volume">◖ <input id="radio-volume" aria-label="Volumen" type="range" min="0" max="100" value="75" /></div><p id="radio-status" class="local-note">Selecciona una emisora y pulsa reproducir.</p><audio id="radio-audio" preload="none"></audio></article>
+      <article id="noticias" class="panel news-live"><header><span>▶</span><h2>Noticias 24 h</h2></header><div class="video" id="news-video"><span class="live-tag">EN DIRECTO</span><b>NOTICIAS <em>24H</em></b><button id="news-play" class="video-play" type="button" aria-label="Reproducir Canal 24 Horas de RTVE dentro de YAIZA IMPERIAL">▶ Ver en directo</button><iframe id="news-frame" title="Canal 24 Horas de RTVE en YouTube" allow="autoplay; encrypted-media; picture-in-picture; web-share" allowfullscreen hidden></iframe></div><p class="underlink">Canal oficial de RTVE Noticias. Pulsa para reproducir aquí sin salir de YAIZA IMPERIAL.</p></article>
+    </section>
+
+    <section class="bottom-grid">
+      <article class="panel rincón"><header><span>▶</span><h2>El Rincón de Javi 🔥</h2></header><div class="creator"><div class="round-logo">🔥<b>RINCÓN<br/>DE JAVI</b></div><div><strong>@elrincondejaviYT</strong><a class="button" href="https://youtube.com/@elrincondejaviyt">Ver canal en YouTube ↗</a></div></div></article>
+      <article class="panel headlines"><header><span>▣</span><h2>Noticias destacadas</h2><select id="news-filter" aria-label="Filtrar noticias"><option value="TODAS">Todas</option><option>APPLE</option><option>ANDROID</option><option>PC</option><option>GAMING</option><option>IA</option><option>CIBERSEGURIDAD</option><option>FÚTBOL</option><option>REMEMBER</option><option>ACADEMIAS</option><option>NOTICIAS</option></select></header><div class="story-list" id="news-list" aria-live="polite"></div></article>
+      <article class="panel blog" id="yaiza-blog"><header><span>▤</span><h2>YAIZA.ART.BLOG</h2></header><p>El archivo de artículos y academias que ya estás publicando en tu web.</p><div class="blog-actions"><a class="button" href="https://yaiza.art.blog/">PORTADA ↗</a><a class="button" href="https://yaiza.art.blog/academia/">ACADEMIAS ↗</a><a class="button" href="https://yaiza.art.blog/blog/">TODAS LAS PUBLICACIONES ↗</a></div><div class="blog-categories"><a href="https://yaiza.art.blog/category/academia-iphone/">Apple</a><a href="https://yaiza.art.blog/category/apps/">Apps</a><a href="https://yaiza.art.blog/category/juegos/">Juegos</a><a href="https://yaiza.art.blog/category/%F0%9F%93%82-inteligencia-artificial/">IA</a><a href="https://yaiza.art.blog/category/futbol/">Fútbol</a><a href="https://yaiza.art.blog/category/musica-remember/">Remember</a></div><h3>Últimas publicaciones</h3><div id="yaiza-posts" class="yaiza-posts" aria-live="polite"><p class="local-note">Cargando publicaciones públicas…</p></div></article>
+    </section>
+    <footer>YAIZA IMPERIAL <span>·</span> Tecnología, IA, apps, gaming, formación y noticias</footer>
+  </main>
+  <dialog id="manager" class="manager">
+    <header class="manager-head"><div><span>⚙</span><h2>Gestionar YAIZA IMPERIAL</h2></div><button id="manage-close" aria-label="Cerrar">×</button></header>
+    <p id="storage-note" class="manager-note">Editor local para preparar contenido. Los cambios se guardan en este navegador; todavía no se publican en internet.</p>
+    <section class="manager-section"><h3>Copia de seguridad</h3><p class="manager-help">Exporta tus noticias, emisoras, publicaciones del muro y canal para conservarlos o pasarlos a otro navegador.</p><div class="backup-actions"><button id="export-data" class="button" type="button">Descargar copia</button><label class="button import-button" for="import-data">Cargar copia<input id="import-data" type="file" accept="application/json,.json" hidden /></label></div></section>
+    <section class="manager-section"><h3>Noticias y contenidos</h3><p class="manager-help">Los artículos públicos de YAIZA.ART.BLOG aparecen aquí automáticamente. Este editor crea borradores locales para esta maqueta.</p><form id="article-form" class="manager-form"><label>Titular<input name="title" required maxlength="100" placeholder="Título de la noticia" /></label><label>Sección<select name="category"><option>APPLE</option><option>ANDROID</option><option>PC</option><option>GAMING</option><option>IA</option><option>CIBERSEGURIDAD</option><option>FÚTBOL</option><option>REMEMBER</option><option>ACADEMIAS</option><option>NOTICIAS</option></select></label><label>Texto del contenido<textarea name="content" rows="4" placeholder="Escribe aquí la noticia, guía o contenido…"></textarea></label><label>Imagen (opcional)<input name="imageUrl" type="url" placeholder="https://…" /></label><label>Enlace externo (opcional)<input name="url" type="url" placeholder="https://…" /></label><button class="button">Añadir contenido</button></form><div id="managed-articles" class="managed-list"></div></section>
+    <section class="manager-section"><h3>Emisoras de radio</h3><p class="manager-help">Pega la dirección HTTPS directa del audio (MP3, AAC u otra señal compatible), no la página web de la emisora.</p><form id="station-form" class="manager-form"><label>Nombre<input name="name" required maxlength="60" placeholder="Nombre de la emisora" /></label><label>URL de streaming<input name="url" type="url" required placeholder="https://servidor/stream" /></label><button class="button">Añadir emisora</button></form><div id="managed-stations" class="managed-list"></div></section>
+    <section class="manager-section"><h3>Canal de noticias 24 h</h3><p class="manager-help">La portada viene configurada con el directo oficial de RTVE Noticias. Puedes sustituirlo por un enlace de vídeo o directo de YouTube; se reproducirá aquí al pulsar el botón, sin salir de la página.</p><form id="video-form" class="manager-form"><label>Enlace de YouTube<input name="url" type="url" placeholder="https://www.youtube.com/watch?v=…" /></label><button class="button">Guardar canal</button><button type="button" class="button button-muted" id="clear-video">Restaurar RTVE 24 h</button></form></section>
+  </dialog>
+  <dialog id="article-reader" class="article-reader"><button id="reader-close" class="reader-close" aria-label="Cerrar">×</button><small id="reader-category"></small><h2 id="reader-title"></h2><img id="reader-image" alt="" hidden /><div id="reader-content"></div><a id="reader-source" target="_blank" rel="noopener noreferrer" hidden>Ver fuente original ↗</a></dialog>
+  <script src="news-content.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/hls.js@1.7.0/dist/hls.min.js" crossorigin="anonymous"></script>
+  <script src="script.js"></script>
+</body>
+</html>
