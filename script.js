@@ -1,6 +1,6 @@
 const STORE_KEY='yaiza-imperial-local-v2';
-const DEFAULT_NEWS_LIVE='ku09JnYKhz0';
-const LEGACY_NEWS_LIVE='live:UC7QZIf0dta-XPXsp9Hv4dTw';
+const DEFAULT_NEWS_LIVE='live:UC7QZIf0dta-XPXsp9Hv4dTw';
+const LEGACY_NEWS_LIVE='ku09JnYKhz0';
 const defaults={news:window.YAIZA_NEWS||[],stations:[
   {name:'LOS40',url:'https://playerservices.streamtheworld.com/api/livestream-redirect/LOS40.mp3'},
   {name:'Loca FM',url:'https://s3.we4stream.com:2020/stream/locafm'},
