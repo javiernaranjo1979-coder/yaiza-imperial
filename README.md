@@ -1,9 +1,20 @@
 # YAIZA IMPERIAL
 
-Web estática de YAIZA IMPERIAL preparada para GitHub Pages. Esta carpeta contiene solo los archivos necesarios para publicar el sitio; no incluye materiales de referencia del proyecto.
+Web pública gratuita: <https://yaiza-imperial-web.pages.dev/>
 
-## Publicación
+El proyecto está conectado a Cloudflare Pages desde la rama `main` de `javiernaranjo1979-coder/yaiza-imperial`. Cada actualización de esa rama inicia un despliegue nuevo.
 
-El flujo de GitHub Actions de `.github/workflows/pages.yml` publica el sitio automáticamente al subir cambios a `main`. En el repositorio, selecciona **Settings → Pages → Source: GitHub Actions**.
+Consulta [MANUAL-USO.md](MANUAL-USO.md) para publicar contenido y usar las secciones.
 
-La versión utiliza el feed público de YAIZA.ART.BLOG, reproductores de radios y YouTube. El editor integrado guarda borradores en el navegador; no los publica en WordPress ni los comparte con visitantes. Para publicar artículos, usa YAIZA.ART.BLOG, que alimenta las noticias y el módulo de blog.
+## Contenido compartido
+
+Las noticias, guías, academias y comentarios compartidos se publican en YAIZA.ART.BLOG. La página lee el feed público de ese sitio y muestra enlaces al artículo original. Los borradores, emisoras personalizadas y preferencias del vídeo del gestor se guardan en el navegador actual.
+
+## Funciones
+
+- Categorías de noticias conectadas con las categorías de YAIZA.ART.BLOG.
+- Búsqueda en YAIZA.ART.BLOG y acceso a resultados actuales de Google; los resultados Google integrados necesitan un Search engine ID.
+- Seis emisoras de radio y reproductor 24 h de RTVE dentro de la página.
+- Diseño adaptable con el hero del fénix, protagonista humana y tigre blanco.
+
+La búsqueda generativa de respuestas no está conectada. La reproducción de radio depende de la disponibilidad y permisos de las señales externas.
