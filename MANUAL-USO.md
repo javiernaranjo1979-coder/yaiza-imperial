@@ -6,14 +6,15 @@ https://yaiza-imperial-web.pages.dev/
 
 El alojamiento está en Cloudflare Pages con el subdominio gratuito `pages.dev`. Los cambios de código en la rama `main` del repositorio conectado se publican automáticamente.
 
-## Publicar una noticia, guía o artículo
+## Publicar en las dos webs
 
-1. Pulsa **⚙ Gestionar contenido** en la cabecera.
-2. Pulsa **Publicar artículo en YAIZA.ART.BLOG** e inicia sesión en la cuenta que administra el blog.
-3. Escribe la entrada, añade las imágenes y asigna la categoría correspondiente.
-4. Publica el artículo. Aparecerá en YAIZA IMPERIAL al cargar el feed; pulsa **↻ Actualizar** si quieres refrescarlo enseguida.
+YAIZA IMPERIAL tiene su propio archivo de publicaciones, independiente de YAIZA.ART.BLOG. En **⚙ Gestionar contenido → Publicar en YAIZA IMPERIAL**, inicia sesión con la clave privada, escribe el titular y el contenido y elige **Dónde publicar**: Apple, Android, PC, Gaming, IA, Ciberseguridad, Fútbol, Remember, Academias o Noticias. Pulsa **Publicar en YAIZA IMPERIAL**. La entrada queda disponible para todas las visitas y aparece en su categoría y en **Publicaciones YAIZA IMPERIAL**.
 
-Las secciones Apple, Android, PC, Gaming, IA, Ciberseguridad, Fútbol, Remember, Academias y Noticias usan las categorías públicas de YAIZA.ART.BLOG. El formulario de borradores del gestor es privado de ese navegador y no publica entradas para otras personas.
+Para publicar el mismo artículo en YAIZA.ART.BLOG, pulsa **Abrir editor de YAIZA.ART.BLOG** y publícalo allí con la categoría que corresponda. El blog solo muestra su propio contenido; la web nueva muestra tanto ese feed como su archivo independiente. La publicación doble se hace en los dos editores.
+
+El usuario conectado de WordPress es la única persona con acceso de administradora al blog y no hay invitaciones pendientes. El editor independiente de YAIZA IMPERIAL requiere la clave privada del propietario. La sesión caduca a las seis horas y se puede cerrar desde el gestor.
+
+Las secciones Apple, Android, PC, Gaming, IA, Ciberseguridad, Fútbol, Remember, Academias y Noticias muestran publicaciones de ambos orígenes, agrupadas por la categoría seleccionada.
 
 ## Imperial IA y búsquedas
 
@@ -35,7 +36,7 @@ El bloque de Comunidad muestra publicaciones recientes de YAIZA.ART.BLOG. Al abr
 
 ## Copias del gestor
 
-**Descargar copia** exporta borradores locales, emisoras personalizadas y la preferencia del canal a un JSON. **Cargar copia** recupera esos datos en el navegador actual. La copia no publica contenido en internet.
+**Descargar copia** exporta ajustes locales de emisoras y canal. Las publicaciones independientes se guardan en el almacenamiento compartido del sitio y no forman parte de esa copia.
 
 ## Secciones y enlaces
 

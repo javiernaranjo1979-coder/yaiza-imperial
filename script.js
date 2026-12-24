@@ -13,6 +13,7 @@ const defaults={news:window.YAIZA_NEWS||[],stations:[
 function readState(){try{return {...defaults,...JSON.parse(localStorage.getItem(STORE_KEY)||'{}')}}catch{return {...defaults}}}
 let state=readState();
 let remoteNews=[];
+let imperialPosts=[];
 const categoryPostIds={APPLE:[790272274,790461455,790461688,36265994],ANDROID:[460858121,30174122,33447166],PC:[790634881],GAMING:[790634880,790673542,4380],IA:[790414261,790435481,790461572,790701840,769612184],'CIBERSEGURIDAD':[790634876],'FÚTBOL':[272583357,1164],REMEMBER:[790673536,33530360],ACADEMIAS:[460858121,790461455,790461688,790635533,790435481,790634876,790634881,272583357,790634880,790461572,790701840,790272274,790673542,790673536,396277735],NOTICIAS:[775]};
 const categoryPostCache=new Map(),categoryPostPending=new Map();
 const byId=id=>document.getElementById(id);
@@ -58,16 +59,31 @@ function makeNewsCard(article){
 function renderNews(){
   const list=byId('news-list');if(!list)return;list.replaceChildren();
   const filter=byId('news-filter')?.value||'TODAS';
-  const selectedRemote=filter==='TODAS'?remoteNews:(categoryPostCache.get(filter)||remoteNews.filter(item=>item.category===filter));
-  [...selectedRemote,...(state.news||[])].filter(item=>filter==='TODAS'||item.category===filter).forEach(item=>list.append(makeNewsCard(item)));
+  const selectedImperial=filter==='TODAS'?imperialPosts:imperialPosts.filter(item=>item.category===filter);
+  [...selectedRemote,...selectedImperial].forEach(item=>list.append(makeNewsCard(item)));
+  renderImperialPosts();
+}
+function renderImperialPosts(){
+  const list=byId('imperial-post-list');if(list){list.replaceChildren();if(!imperialPosts.length){const empty=document.createElement('p');empty.className='local-note';empty.textContent='Aún no hay publicaciones propias. Entra en Gestionar para crear la primera.';list.append(empty)}else imperialPosts.slice(0,20).forEach(post=>list.append(makeNewsCard(post)))}
   const managed=byId('managed-articles');if(!managed)return;managed.replaceChildren();
-  state.news.forEach((item,index)=>{
-    const row=document.createElement('div');row.className='managed-row';
-    const label=document.createElement('span');label.textContent=`${item.category} · ${item.title}`;
-    const edit=document.createElement('button');edit.type='button';edit.textContent='Editar';edit.addEventListener('click',()=>{const form=byId('article-form');form.elements.title.value=item.title;form.elements.category.value=item.category;form.elements.content.value=item.content||'';form.elements.imageUrl.value=item.imageUrl||'';form.elements.url.value=item.url||'';form.dataset.editIndex=String(index);form.querySelector('button').textContent='Guardar cambios';form.scrollIntoView({behavior:'smooth',block:'center'})});
-    const remove=document.createElement('button');remove.type='button';remove.textContent='Eliminar';remove.addEventListener('click',()=>{state.news.splice(index,1);const form=byId('article-form'),editIndex=Number(form.dataset.editIndex);if(form.dataset.editIndex!==undefined){if(editIndex===index){delete form.dataset.editIndex;form.reset();form.querySelector('button').textContent='Añadir contenido'}else if(editIndex>index)form.dataset.editIndex=String(editIndex-1)}save();renderNews()});
-    row.append(label,edit,remove);managed.append(row);
-  });
+  imperialPosts.forEach(post=>{const row=document.createElement('div');row.className='managed-row';const label=document.createElement('span');label.textContent=`${post.category} · ${post.title}`;const remove=document.createElement('button');remove.type='button';remove.textContent='Eliminar';remove.addEventListener('click',async()=>{if(!window.confirm('¿Eliminar esta publicación de YAIZA IMPERIAL?'))return;remove.disabled=true;try{const response=await fetch(`/api/posts/${encodeURIComponent(post.id)}`,{method:'DELETE'});if(!response.ok)throw new Error();await loadImperialPosts();setPublisherStatus('Publicación eliminada.','ok')}catch{remove.disabled=false;setPublisherStatus('No se pudo eliminar. Comprueba tu sesión y vuelve a intentarlo.','error')}});row.append(label,remove);managed.append(row)})
+}
+function setPublisherStatus(message,stateName=''){
+  const status=byId('publisher-status');if(!status)return;status.textContent=message;status.classList.toggle('publisher-status-error',stateName==='error');status.classList.toggle('publisher-status-ok',stateName==='ok');
+}
+function setPublisherUi(authenticated){
+  byId('publisher-login').hidden=authenticated;byId('publisher-controls').hidden=!authenticated;
+}
+async function loadImperialPosts(){
+  const target=byId('imperial-post-list');
+  try{
+    const data=await fetchJson('/api/posts');imperialPosts=(Array.isArray(data.posts)?data.posts:[]).map(post=>({id:String(post.id),title:String(post.title||''),category:String(post.category||'NOTICIAS'),content:String(post.content||''),imageUrl:safeUrl(post.imageUrl||''),createdAt:String(post.createdAt||''),source:'YAIZA IMPERIAL',icon:'✦',image:''}));
+    renderNews();return true;
+  }catch(error){imperialPosts=[];renderNews();if(target){const message=document.createElement('p');message.className='local-note';message.textContent=error?.name==='AbortError'?'La web tardó en cargar sus publicaciones. Actualiza para intentarlo otra vez.':'Las publicaciones propias aún no están disponibles. El editor seguro necesita terminar su configuración.';target.replaceChildren(message)}return false}
+}
+async function checkPublisherSession(){
+  try{const response=await fetch('/api/auth',{headers:{Accept:'application/json'},cache:'no-store'});const data=await response.json();setPublisherUi(Boolean(data.authenticated));setPublisherStatus(data.authenticated?'Sesión privada activa. Ya puedes publicar en la sección que elijas.':data.configured?'Entra con tu clave privada para publicar.':'El editor seguro aún necesita su clave privada de acceso.',data.configured?'':'error')}
+  catch{setPublisherUi(false);setPublisherStatus('El editor seguro todavía no está conectado.','error')}
 }
 function showCategoryLoading(category){const list=byId('news-list');if(!list)return;list.replaceChildren();const message=document.createElement('p');message.className='local-note';message.textContent=`Cargando publicaciones reales de ${category} desde YAIZA.ART.BLOG…`;list.append(message)}
 async function loadCategoryPosts(category){
@@ -172,12 +188,20 @@ byId('import-data')?.addEventListener('change',async event=>{
   }catch{byId('storage-note').textContent='No se pudo cargar esa copia. Elige un archivo JSON exportado desde YAIZA IMPERIAL.'}
   input.value='';
 });
-byId('article-form')?.addEventListener('submit',event=>{
-  event.preventDefault();const form=event.currentTarget,data=new FormData(form);const title=String(data.get('title')||'').trim();if(!title)return;
-  const item={title,category:String(data.get('category')),content:String(data.get('content')||'').trim(),imageUrl:safeUrl(String(data.get('imageUrl')||'')),url:safeUrl(String(data.get('url')||'')),icon:'✦',image:''};
-  if(!item.content&&!item.url){byId('storage-note').textContent='Añade el texto del contenido o un enlace original antes de guardar.';form.elements.content.focus();return}
-  if(form.dataset.editIndex!==undefined)state.news[Number(form.dataset.editIndex)]=item;else state.news.unshift(item);
-  delete form.dataset.editIndex;const saved=save();form.reset();form.querySelector('button').textContent='Añadir contenido';byId('storage-note').textContent=saved?'Contenido guardado en este navegador. Para publicarlo en internet, habrá que conectarlo al gestor de la web.':'Contenido añadido a esta sesión, pero el navegador no permite guardarlo de forma persistente.';const filter=byId('news-filter');if(filter)filter.value=item.category;renderNews();
+byId('publisher-login')?.addEventListener('submit',async event=>{
+  event.preventDefault();const form=event.currentTarget,button=form.querySelector('button');button.disabled=true;setPublisherStatus('Comprobando clave privada…');
+  try{const response=await fetch('/api/auth',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:String(new FormData(form).get('password')||'')})});const data=await response.json();if(!response.ok)throw new Error(data.error||'No se pudo iniciar sesión.');form.reset();setPublisherUi(true);setPublisherStatus('Sesión privada activa. Ya puedes publicar en la sección que elijas.','ok');renderImperialPosts()}
+  catch(error){setPublisherStatus(error.message||'No se pudo iniciar sesión.','error')}
+  finally{button.disabled=false}
+});
+byId('publisher-logout')?.addEventListener('click',async()=>{try{await fetch('/api/logout',{method:'POST'})}finally{setPublisherUi(false);setPublisherStatus('Sesión cerrada.','ok')}});
+byId('article-form')?.addEventListener('submit',async event=>{
+  event.preventDefault();const form=event.currentTarget,button=form.querySelector('button'),data=new FormData(form);const item={title:String(data.get('title')||'').trim(),category:String(data.get('category')||''),content:String(data.get('content')||'').trim(),imageUrl:String(data.get('imageUrl')||'').trim()};
+  if(!item.title||!item.content){setPublisherStatus('Escribe un titular y el contenido antes de publicar.','error');return}
+  button.disabled=true;setPublisherStatus('Publicando en YAIZA IMPERIAL…');
+  try{const response=await fetch('/api/posts',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(item)});const result=await response.json();if(!response.ok)throw new Error(result.error||'No se pudo publicar.');form.reset();const filter=byId('news-filter');if(filter)filter.value=item.category;await loadImperialPosts();setPublisherStatus('Publicación guardada en YAIZA IMPERIAL y visible para todas las visitas.','ok')}
+  catch(error){setPublisherStatus(error.message||'No se pudo publicar. Comprueba la conexión e inténtalo otra vez.','error')}
+  finally{button.disabled=false}
 });
 byId('reader-close')?.addEventListener('click',()=>byId('article-reader').close());
 byId('news-filter')?.addEventListener('change',()=>loadCategoryPosts(byId('news-filter').value));
@@ -241,4 +265,4 @@ document.querySelector('.ask-form')?.addEventListener('submit',async event=>{
   try{const blogCount=await searchBlog(query);status.textContent=blogCount?`Encontré ${blogCount} artículos de YAIZA.ART.BLOG. Para ver resultados actuales de Google, pulsa el enlace azul.`:'No encontré artículos coincidentes en YAIZA.ART.BLOG. Puedes abrir la búsqueda actual de Google con el enlace azul.'}
   catch{status.textContent='La búsqueda del blog tardó demasiado o no respondió. El enlace azul abre resultados actuales de Google; puedes volver a intentar aquí.'}
 });
-renderNews();renderStations();if(state.videoId)setVideo(state.videoId);loadYaizaPosts();
+renderNews();renderStations();if(state.videoId)setVideo(state.videoId);loadYaizaPosts();loadImperialPosts();checkPublisherSession();
