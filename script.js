@@ -119,7 +119,7 @@ function setVideo(id){
 }
 function playNews(){
   const choice=state.videoId||DEFAULT_NEWS_LIVE;let source='';
-  if(choice==='rtve:24h')source='https://www.rtve.es/play/videos/directo/canales-lineales/24h/';
+  if(choice==='rtve:24h')source='https://www.rtve.es/drmn/embed/video/1694255/?autoplay=1';
   else if(choice.startsWith('live:'))source=`https://www.youtube.com/embed/live_stream?channel=${encodeURIComponent(choice.slice(5))}&autoplay=1&playsinline=1&rel=0`;
   else source=`https://www.youtube.com/embed/${encodeURIComponent(choice)}?autoplay=1&playsinline=1&rel=0`;
   const frame=byId('news-frame'),video=byId('news-video');frame.src=source;frame.hidden=false;byId('news-play').hidden=true;video.classList.add('has-video');video.querySelectorAll(':scope > span,:scope > b').forEach(el=>el.hidden=true);

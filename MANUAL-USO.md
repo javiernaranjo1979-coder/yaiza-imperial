@@ -27,7 +27,7 @@ El gestor permite añadir señales personales, pero esos cambios se guardan en e
 
 ## Noticias 24 h
 
-Pulsa **Ver en directo** para cargar la emisión oficial de Noticias 24 Horas de RTVE Play dentro de YAIZA IMPERIAL. También hay enlaces al directo de RTVE Play y al canal oficial de YouTube por si el navegador bloquea el reproductor incrustado. En el gestor puedes sustituirlo por un vídeo o directo de YouTube; esa preferencia se guarda solo en ese navegador.
+Pulsa **Ver en directo** para cargar el reproductor oficial de Noticias 24 Horas de RTVE dentro de YAIZA IMPERIAL. Si el reproductor muestra **Ver ahora**, púlsalo para iniciar el vídeo; algunos navegadores exigen esa segunda pulsación para permitir reproducción con sonido. También hay enlaces a RTVE Play y al canal oficial de YouTube si el navegador bloquea el reproductor incrustado. En el gestor puedes sustituirlo por un vídeo o directo de YouTube; esa preferencia se guarda solo en ese navegador.
 
 ## Comunidad
 
