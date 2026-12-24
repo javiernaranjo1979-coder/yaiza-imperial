@@ -4,6 +4,4 @@
 */
 window.YAIZA_NEWS = [];
 
-// ID público del Buscador Programable de Google de YAIZA.
-// Se incorpora cuando el buscador esté creado en la cuenta de Google.
-window.YAIZA_GOOGLE_CX = '';
+// La búsqueda abre Google con una URL directa; no necesita configuración.

@@ -1,5 +1,6 @@
 const STORE_KEY='yaiza-imperial-local-v2';
-const DEFAULT_NEWS_LIVE='live:UC7QZIf0dta-XPXsp9Hv4dTw';
+const DEFAULT_NEWS_LIVE='ku09JnYKhz0';
+const LEGACY_NEWS_LIVE='live:UC7QZIf0dta-XPXsp9Hv4dTw';
 const defaults={news:window.YAIZA_NEWS||[],stations:[
   {name:'LOS40',url:'https://playerservices.streamtheworld.com/api/livestream-redirect/LOS40.mp3'},
   {name:'Loca FM',url:'https://s3.we4stream.com:2020/stream/locafm'},
@@ -14,6 +15,11 @@ let remoteNews=[];
 const categoryPostIds={APPLE:[790272274,790461455,790461688,36265994],ANDROID:[460858121,30174122,33447166],PC:[790634881],GAMING:[790634880,790673542,4380],IA:[790414261,790435481,790461572,790701840,769612184],'CIBERSEGURIDAD':[790634876],'FÚTBOL':[272583357,1164],REMEMBER:[790673536,33530360],ACADEMIAS:[460858121,790461455,790461688,790635533,790435481,790634876,790634881,272583357,790634880,790461572,790701840,790272274,790673542,790673536,396277735],NOTICIAS:[775]};
 const categoryPostCache=new Map(),categoryPostPending=new Map();
 const byId=id=>document.getElementById(id);
+async function fetchJson(url,timeoutMs=12000){
+  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),timeoutMs);
+  try{const response=await fetch(url,{headers:{Accept:'application/json'},signal:controller.signal});if(!response.ok)throw new Error(`Servicio temporalmente no disponible (${response.status}).`);return await response.json()}
+  finally{clearTimeout(timer)}
+}
 const save=()=>{try{localStorage.setItem(STORE_KEY,JSON.stringify(state));return true}catch{const note=byId('storage-note');if(note)note.textContent='El navegador no permite guardar en este modo. Abre la página desde un alojamiento web seguro para conservar los cambios.';return false}};
 const sampleCount=Array.isArray(state.news)?state.news.length:0;
 state.news=(Array.isArray(state.news)?state.news:[]).filter(item=>!(/^ejemplo:/i.test(item?.title||'')&&item?.content==='Contenido de demostración. Sustitúyelo por tu artículo desde el botón de gestión.'));
@@ -66,9 +72,9 @@ function showCategoryLoading(category){const list=byId('news-list');if(!list)ret
 async function loadCategoryPosts(category){
   if(category==='TODAS'){renderNews();return}if(categoryPostCache.has(category)){renderNews();return}if(categoryPostPending.has(category)){await categoryPostPending.get(category);renderNews();return}
   const ids=categoryPostIds[category];if(!ids){renderNews();return}showCategoryLoading(category);
-  const request=(async()=>{const url=`https://public-api.wordpress.com/wp/v2/sites/yaiza.art.blog/posts?categories=${ids.join(',')}&per_page=24&_embed=1`;const response=await fetch(url,{headers:{Accept:'application/json'}});if(!response.ok)throw new Error('Publicaciones no disponibles');const posts=await response.json();categoryPostCache.set(category,posts.map(post=>({title:new DOMParser().parseFromString(post.title?.rendered||'Sin título','text/html').body.textContent.trim(),category,source:'YAIZA.ART.BLOG',url:safeUrl(post.link),imageUrl:safeUrl(post._embedded?.['wp:featuredmedia']?.[0]?.source_url||''),content:'',icon:'▤',image:''})).filter(post=>post.url))})();
+  const request=(async()=>{const url=`https://public-api.wordpress.com/wp/v2/sites/yaiza.art.blog/posts?categories=${ids.join(',')}&per_page=24&_embed=1`;const posts=await fetchJson(url);categoryPostCache.set(category,posts.map(post=>({title:new DOMParser().parseFromString(post.title?.rendered||'Sin título','text/html').body.textContent.trim(),category,source:'YAIZA.ART.BLOG',url:safeUrl(post.link),imageUrl:safeUrl(post._embedded?.['wp:featuredmedia']?.[0]?.source_url||''),content:'',icon:'▤',image:''})).filter(post=>post.url))})();
   categoryPostPending.set(category,request);try{await request}catch{categoryPostCache.set(category,[])}finally{categoryPostPending.delete(category)}
-  if((byId('news-filter')?.value||'TODAS')===category){renderNews();if(!categoryPostCache.get(category)?.length){const list=byId('news-list'),message=document.createElement('p');message.className='local-note';message.textContent='No hay publicaciones públicas en esta sección o el blog no respondió. Prueba «Actualizar noticias» más tarde.';list.append(message)}}
+  if((byId('news-filter')?.value||'TODAS')===category){renderNews();if(!categoryPostCache.get(category)?.length){const list=byId('news-list'),message=document.createElement('p');message.className='local-note';message.textContent='No hay publicaciones públicas en esta sección, o YAIZA.ART.BLOG tardó demasiado en responder. Pulsa «Actualizar» para reintentar.';list.append(message)}}
 }
 function openArticle(article){
   byId('reader-category').textContent=article.category;byId('reader-title').textContent=article.title;
@@ -107,24 +113,24 @@ function playRadio(){
   }else{if(audio.src!==station.url)audio.src=station.url;onPlay()}
 }
 function setVideo(id){
-  state.videoId=id||DEFAULT_NEWS_LIVE;save();const frame=byId('news-frame'),video=byId('news-video');
+  state.videoId=!id||id===LEGACY_NEWS_LIVE?DEFAULT_NEWS_LIVE:id;save();const frame=byId('news-frame'),video=byId('news-video');
   frame.removeAttribute('src');frame.hidden=true;byId('news-play').hidden=false;video.classList.remove('has-video');video.querySelectorAll(':scope > span,:scope > b').forEach(el=>el.hidden=false);
 }
 function playNews(){
   const choice=state.videoId||DEFAULT_NEWS_LIVE;let source='';
-  if(choice.startsWith('live:'))source=`https://www.youtube-nocookie.com/embed/live_stream?channel=${encodeURIComponent(choice.slice(5))}&autoplay=1&rel=0`;
-  else source=`https://www.youtube-nocookie.com/embed/${encodeURIComponent(choice)}?autoplay=1&rel=0`;
+  if(choice.startsWith('live:'))source=`https://www.youtube.com/embed/live_stream?channel=${encodeURIComponent(choice.slice(5))}&autoplay=1&playsinline=1&rel=0`;
+  else source=`https://www.youtube.com/embed/${encodeURIComponent(choice)}?autoplay=1&playsinline=1&rel=0`;
   const frame=byId('news-frame'),video=byId('news-video');frame.src=source;frame.hidden=false;byId('news-play').hidden=true;video.classList.add('has-video');video.querySelectorAll(':scope > span,:scope > b').forEach(el=>el.hidden=true);
 }
 function youtubeId(value){
   try{const u=new URL(value);if(!['youtube.com','www.youtube.com','m.youtube.com','youtu.be'].includes(u.hostname))return'';if(u.hostname==='youtu.be')return u.pathname.split('/').filter(Boolean)[0]||'';return u.searchParams.get('v')||u.pathname.match(/\/(?:embed|live)\/([\w-]+)/)?.[1]||''}catch{return''}
 }
+let postsRequest=null;
 async function loadYaizaPosts(){
-  const target=byId('yaiza-posts');if(!target)return;
-  try{
-    const response=await fetch('https://public-api.wordpress.com/wp/v2/sites/yaiza.art.blog/posts?per_page=12&_embed=1',{headers:{Accept:'application/json'}});
-    if(!response.ok)throw new Error('Publicaciones no disponibles');
-    const posts=await response.json();target.replaceChildren();renderCommunityPosts(posts);
+  const target=byId('yaiza-posts');if(!target)return;if(postsRequest)return postsRequest;
+  const refresh=byId('refresh-news');if(refresh){refresh.disabled=true;refresh.textContent='↻ Cargando…'}
+  postsRequest=(async()=>{try{
+    const posts=await fetchJson('https://public-api.wordpress.com/wp/v2/sites/yaiza.art.blog/posts?per_page=12&_embed=1');target.replaceChildren();renderCommunityPosts(posts);
     remoteNews=posts.map(post=>{
       const category=categoryForPost(post);
       return {title:new DOMParser().parseFromString(post.title?.rendered||'Sin título','text/html').body.textContent.trim(),category,source:'YAIZA.ART.BLOG',url:safeUrl(post.link),imageUrl:safeUrl(post._embedded?.['wp:featuredmedia']?.[0]?.source_url||''),content:'',icon:'▤',image:''};
@@ -140,10 +146,10 @@ async function loadYaizaPosts(){
       card.append(title,excerpt);target.append(card);
     }
     if(!posts.length)target.textContent='Todavía no hay publicaciones públicas para mostrar.';
-  }catch{
-    target.replaceChildren();const message=document.createElement('p');message.className='local-note';message.textContent='Ahora no se pudo cargar el feed. Usa los accesos del blog para ver sus contenidos.';target.append(message);
+  }catch(error){
+    target.replaceChildren();const message=document.createElement('p');message.className='local-note';message.textContent=error?.name==='AbortError'?'YAIZA.ART.BLOG tardó más de 12 segundos en responder. Pulsa «Actualizar» para volver a intentarlo.':'Ahora no se pudo cargar YAIZA.ART.BLOG. Pulsa «Actualizar» para volver a intentarlo.';target.append(message);
     renderCommunityPosts([]);
-  }
+  }finally{if(refresh){refresh.disabled=false;refresh.textContent='↻ Actualizar'}postsRequest=null}})();return postsRequest;
 }
 
 byId('manage-open')?.addEventListener('click',()=>byId('manager').showModal());
@@ -210,30 +216,10 @@ function renderCommunityPosts(posts){
   });
   if(!list.children.length){const message=document.createElement('p');message.className='local-note';message.textContent='Todavía no hay publicaciones públicas.';list.append(message)}
 }
-const GOOGLE_CSE_GNAME='yaizaImperialGoogle';
-let googleCsePromise=null;
 function addDirectGoogleLink(query){
   const target=byId('google-search-results');if(!target)return;
   target.replaceChildren();
   const link=document.createElement('a');link.className='ai-direct-google';link.href=`https://www.google.com/search?q=${encodeURIComponent(query)}`;link.target='_blank';link.rel='noopener noreferrer';link.textContent='Ver resultados actuales en Google ↗';target.append(link);
-}
-async function runGoogleSearch(query){
-  const target=byId('google-search-results');if(!target)return false;
-  const cx=String(window.YAIZA_GOOGLE_CX||'').trim();
-  if(!cx){addDirectGoogleLink(query);return false}
-  if(!/^[A-Za-z0-9:_-]{4,200}$/.test(cx))throw new Error('El ID del buscador Google no tiene un formato válido.');
-  if(!googleCsePromise){
-    window.__gcse=window.__gcse||{};window.__gcse.parsetags='explicit';
-    target.replaceChildren();const element=document.createElement('div');element.className='gcse-searchresults-only';element.dataset.gname=GOOGLE_CSE_GNAME;element.dataset.linkTarget='_blank';element.dataset.safeSearch='active';target.append(element);
-    googleCsePromise=new Promise((resolve,reject)=>{const script=document.createElement('script');script.async=true;script.src=`https://cse.google.com/cse.js?cx=${encodeURIComponent(cx)}`;script.onload=resolve;script.onerror=()=>reject(new Error('Google no pudo cargar el buscador.'));document.head.append(script)});
-  }
-  await googleCsePromise;
-  const api=window.google?.search?.cse?.element;if(!api)throw new Error('Google no terminó de iniciar el buscador.');
-  if(!api.getElement(GOOGLE_CSE_GNAME))api.go('google-search-results');
-  let engine=api.getElement(GOOGLE_CSE_GNAME);
-  for(let attempt=0;!engine&&attempt<30;attempt++){await new Promise(resolve=>setTimeout(resolve,100));engine=api.getElement(GOOGLE_CSE_GNAME)}
-  if(!engine)throw new Error('Google no encontró el ID del buscador configurado.');
-  engine.execute(query);return true;
 }
 function renderBlogSearch(posts){
   const target=byId('blog-search-results'),heading=byId('blog-search-heading');if(!target)return 0;target.replaceChildren();
@@ -245,17 +231,12 @@ function renderBlogSearch(posts){
 }
 async function searchBlog(query){
   const url=`https://public-api.wordpress.com/wp/v2/sites/yaiza.art.blog/posts?search=${encodeURIComponent(query)}&per_page=5&_embed=1`;
-  const response=await fetch(url,{headers:{Accept:'application/json'}});if(!response.ok)throw new Error('La búsqueda del blog no está disponible.');
-  return renderBlogSearch(await response.json());
+  return renderBlogSearch(await fetchJson(url));
 }
 document.querySelector('.ask-form')?.addEventListener('submit',async event=>{
-  event.preventDefault();const form=event.currentTarget,query=form.querySelector('input').value.trim(),status=byId('ai-status'),results=byId('ai-results');if(!query)return;
-  status.textContent='Buscando en Google y YAIZA.ART.BLOG…';const googleTarget=byId('google-search-results'),googleEngine=window.google?.search?.cse?.element?.getElement(GOOGLE_CSE_GNAME);if(googleEngine)googleEngine.clearAllResults();else if(!googleCsePromise)googleTarget?.replaceChildren();byId('blog-search-results')?.replaceChildren();const heading=byId('blog-search-heading');if(heading)heading.hidden=true;
-  const googleConfigured=Boolean(String(window.YAIZA_GOOGLE_CX||'').trim());
-  const googleTask=runGoogleSearch(query).catch(error=>{addDirectGoogleLink(query);status.textContent=error.message+' Puedes abrir los resultados actuales de Google con el enlace.';return false});
-  const blogTask=searchBlog(query).catch(()=>0);
-  const [googleReady,blogCount]=await Promise.all([googleTask,blogTask]);
-  if(!googleReady&&!googleConfigured)status.textContent=blogCount?`Google todavía no está conectado aquí; encontré ${blogCount} artículos del blog y puedes abrir una búsqueda actual de Google.`:'Google todavía no está conectado aquí. Puedes abrir una búsqueda actual de Google con el enlace.';
-  else if(googleReady)status.textContent=blogCount?`Resultados de Google y ${blogCount} fuentes de YAIZA.ART.BLOG. Abre los enlaces para leer las páginas originales.`:'Resultados reales del buscador Google. Abre los enlaces para leer las páginas originales.';
+  event.preventDefault();const form=event.currentTarget,query=form.querySelector('input').value.trim(),status=byId('ai-status');if(!query)return;
+  status.textContent='Preparando búsqueda en Google y buscando artículos del blog…';addDirectGoogleLink(query);byId('blog-search-results')?.replaceChildren();const heading=byId('blog-search-heading');if(heading)heading.hidden=true;
+  try{const blogCount=await searchBlog(query);status.textContent=blogCount?`Encontré ${blogCount} artículos de YAIZA.ART.BLOG. Para ver resultados actuales de Google, pulsa el enlace azul.`:'No encontré artículos coincidentes en YAIZA.ART.BLOG. Puedes abrir la búsqueda actual de Google con el enlace azul.'}
+  catch{status.textContent='La búsqueda del blog tardó demasiado o no respondió. El enlace azul abre resultados actuales de Google; puedes volver a intentar aquí.'}
 });
 renderNews();renderStations();if(state.videoId)setVideo(state.videoId);loadYaizaPosts();

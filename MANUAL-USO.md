@@ -17,16 +17,7 @@ Las secciones Apple, Android, PC, Gaming, IA, Ciberseguridad, Fútbol, Remember,
 
 ## Imperial IA y búsquedas
 
-La búsqueda consulta artículos publicados en YAIZA.ART.BLOG y ofrece un enlace a una búsqueda actual de Google. Google puede mostrarse integrado en la misma tarjeta cuando se configure el ID de un Buscador Programable.
-
-Para habilitar los resultados integrados:
-
-1. Entra en [Google Programmable Search Engine](https://programmablesearchengine.google.com/controlpanel/all) con la cuenta propietaria.
-2. Crea el buscador y completa tú cualquier CAPTCHA y aceptación de condiciones que solicite Google.
-3. Copia el **Search engine ID** y entrégalo para incorporarlo a `news-content.js`.
-4. El cambio se publica automáticamente al actualizar la rama `main`.
-
-Sin ese ID, el formulario sigue buscando en el blog y ofrece el enlace a Google. La página no genera respuestas de IA ni afirma haber verificado resultados que no ha abierto. Para redactar respuestas generativas haría falta conectar un modelo y revisar sus costes y límites; no está activado.
+La búsqueda consulta artículos públicos de YAIZA.ART.BLOG y muestra sus enlaces en la página. También prepara una búsqueda actual en Google que se abre en una pestaña aparte. No hace falta configurar un ID de buscador. La página no genera respuestas de IA ni afirma haber verificado resultados que no ha abierto.
 
 ## Radio
 
@@ -36,7 +27,7 @@ El gestor permite añadir señales personales, pero esos cambios se guardan en e
 
 ## Noticias 24 h
 
-Pulsa **Ver en directo** para cargar el canal oficial de RTVE Noticias desde YouTube dentro de YAIZA IMPERIAL. No abre una página aparte. En el gestor puedes sustituirlo por otro enlace de vídeo o directo de YouTube; la preferencia del gestor se guarda solo en ese navegador.
+Pulsa **Ver en directo** para cargar el directo oficial del Canal 24 Horas de RTVE dentro de YAIZA IMPERIAL. Si el reproductor no arranca, usa el enlace **Si no inicia, abre el directo oficial**. En el gestor puedes sustituirlo por otro enlace de vídeo o directo de YouTube; la preferencia del gestor se guarda solo en ese navegador.
 
 ## Comunidad
 
@@ -49,7 +40,7 @@ El bloque de Comunidad muestra publicaciones recientes de YAIZA.ART.BLOG. Al abr
 ## Secciones y enlaces
 
 - Apple, Android, PC, Gaming, Academias, Fútbol, Ciberseguridad, Remember e IA filtran las noticias por categoría.
-- **Noticias destacadas** enlaza con la publicación original y permite actualizar el feed.
+- **Noticias destacadas** enlaza con la publicación original y permite actualizar el feed. Si WordPress tarda, la página deja de mostrar “Cargando” tras 12 segundos; pulsa **↻ Actualizar** para intentarlo otra vez.
 - **YAIZA.ART.BLOG** enlaza con su portada, academia, archivo y categorías.
 - **El Rincón de Javi** abre el canal de YouTube.
 

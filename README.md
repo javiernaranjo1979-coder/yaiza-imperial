@@ -13,8 +13,9 @@ Las noticias, guías, academias y comentarios compartidos se publican en YAIZA.A
 ## Funciones
 
 - Categorías de noticias conectadas con las categorías de YAIZA.ART.BLOG.
-- Búsqueda en YAIZA.ART.BLOG y acceso a resultados actuales de Google; los resultados Google integrados necesitan un Search engine ID.
-- Seis emisoras de radio y reproductor 24 h de RTVE dentro de la página.
+- Búsqueda en YAIZA.ART.BLOG y enlace directo a resultados actuales de Google; no requiere un Search engine ID.
+- Carga del blog con límite de espera de 12 segundos y botón para volver a intentarlo.
+- Seis emisoras de radio y reproductor del directo oficial de RTVE 24 h dentro de la página, con enlace alternativo si YouTube bloquea la inserción.
 - Diseño adaptable con el hero del fénix, protagonista humana y tigre blanco.
 
 La búsqueda generativa de respuestas no está conectada. La reproducción de radio depende de la disponibilidad y permisos de las señales externas.
