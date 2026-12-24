@@ -18,7 +18,7 @@ Las secciones Apple, Android, PC, Gaming, IA, Ciberseguridad, Fútbol, Remember,
 
 ## Imperial IA y búsquedas
 
-La búsqueda consulta artículos públicos de YAIZA.ART.BLOG y muestra sus enlaces en la página. También prepara una búsqueda actual en Google que se abre en una pestaña aparte. No hace falta configurar un ID de buscador. La página no genera respuestas de IA ni afirma haber verificado resultados que no ha abierto.
+Phoenix consulta resultados web actuales de DuckDuckGo y artículos públicos de YAIZA.ART.BLOG. Enseña los enlaces y fragmentos de sus fuentes dentro de YAIZA IMPERIAL; abre una fuente para leerla completa. No requiere claves de pago ni configura cuotas. Phoenix es un buscador asistido y no genera una respuesta conversacional sin un servicio de modelo conectado.
 
 ## Radio
 
@@ -34,9 +34,13 @@ Pulsa **Ver en directo** para cargar el reproductor oficial de Noticias 24 Horas
 
 El bloque de Comunidad muestra publicaciones recientes de YAIZA.ART.BLOG. Al abrir un artículo puedes leerlo y comentar allí cuando los comentarios estén habilitados. La participación compartida se gestiona en el blog, no en un muro local de esta página.
 
-## Copias del gestor
+## Copias y restauración
 
-**Descargar copia** exporta ajustes locales de emisoras y canal. Las publicaciones independientes se guardan en el almacenamiento compartido del sitio y no forman parte de esa copia.
+Entra con la clave privada y ve a **Copia y restauración**. **Descargar copia de contenido** guarda en un JSON las publicaciones de YAIZA IMPERIAL y los ajustes de emisoras, canal y preferencias guardados en ese navegador. Guarda ese archivo en un lugar seguro y repite la descarga cuando publiques cambios.
+
+Para recuperar el contenido, elige **Restaurar copia** y confirma. Esto reemplaza la lista de publicaciones de YAIZA IMPERIAL por la que contiene el archivo y carga sus ajustes en el navegador actual. Descarga una copia reciente antes de restaurar. La copia no contiene el código del sitio; pulsa **Abrir historial de versiones** en esa misma zona. En Cloudflare Pages, abre una implementación anterior y elige su opción para volver a publicar/restaurar.
+
+La web y las búsquedas no necesitan servicios de pago. El alojamiento y el almacenamiento usan niveles gratuitos y están sujetos a los límites vigentes de cada plataforma.
 
 ## Secciones y enlaces
 
