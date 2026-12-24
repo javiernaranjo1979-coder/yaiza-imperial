@@ -171,6 +171,7 @@ async function loadYaizaPosts(){
 }
 
 byId('manage-open')?.addEventListener('click',()=>byId('manager').showModal());
+byId('open-publisher')?.addEventListener('click',()=>{byId('manager').showModal();byId('gestionar-publicaciones')?.scrollIntoView({behavior:'smooth',block:'start'})});
 byId('manage-close')?.addEventListener('click',()=>byId('manager').close());
 byId('manager')?.addEventListener('click',event=>{if(event.target===byId('manager'))byId('manager').close()});
 byId('export-data')?.addEventListener('click',()=>{
