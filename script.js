@@ -283,8 +283,9 @@ document.querySelector('.ask-form')?.addEventListener('submit',async event=>{
   const webPromise=fetchJson(`/api/search?q=${encodeURIComponent(query)}`,11000).then(data=>({ok:true,data})).catch(error=>({ok:false,error}));
   const blogPromise=searchBlog(query).then(count=>({ok:true,count})).catch(()=>({ok:false,count:0}));
   const [web,blog]=await Promise.all([webPromise,blogPromise]);
-  const webCount=web.ok?renderWebSearch(web.data.results||[]):0,blogCount=blog.ok?blog.count:0;
-  if(webCount||blogCount)status.textContent=`Phoenix encontró ${webCount} resultados actuales en internet y ${blogCount} artículos en YAIZA.ART.BLOG. Abre cada fuente para leerla completa.`;
+  const webCount=web.ok?renderWebSearch(web.data.results||[]):0,blogCount=blog.ok?blog.count:0,answer=byId('phoenix-answer');
+  if(answer){answer.hidden=!(web.ok&&web.data.answer);answer.textContent=web.ok?web.data.answer:''}
+  if(webCount||blogCount)status.textContent=web.ok&&web.data.answer?`Phoenix consultó ${webCount} resultados actuales y ${blogCount} artículos de YAIZA.ART.BLOG. Abre las fuentes para ver el contexto completo.`:`Phoenix encontró ${webCount} resultados actuales y ${blogCount} artículos de YAIZA.ART.BLOG. La síntesis generada no está disponible ahora; puedes consultar las fuentes.`;
   else status.textContent='Phoenix no pudo cargar resultados ahora. Puedes abrir Google con el enlace azul o intentarlo de nuevo.';
 });
 renderNews();renderStations();if(state.videoId)setVideo(state.videoId);loadYaizaPosts();loadImperialPosts();checkPublisherSession();

@@ -13,7 +13,7 @@ Las noticias, guías, academias y comentarios compartidos se publican en YAIZA.A
 ## Funciones
 
 - Categorías de noticias conectadas con las categorías de YAIZA.ART.BLOG.
-- Phoenix busca resultados web actuales y artículos de YAIZA.ART.BLOG; no requiere claves de pago.
+- Phoenix busca resultados web actuales y artículos de YAIZA.ART.BLOG; puede sintetizar resultados con la asignación gratuita diaria de Workers AI.
 - Área privada para publicar por secciones y descargar/restaurar copias de publicaciones y ajustes locales.
 - Carga del blog con límite de espera de 12 segundos y botón para volver a intentarlo.
 - Seis emisoras de radio y reproductor del directo oficial de RTVE 24 h dentro de la página, con enlace alternativo si YouTube bloquea la inserción.
