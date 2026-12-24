@@ -19,7 +19,7 @@ const categoryPostCache=new Map(),categoryPostPending=new Map();
 const byId=id=>document.getElementById(id);
 async function fetchJson(url,timeoutMs=12000){
   const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),timeoutMs);
-  try{const response=await fetch(url,{headers:{Accept:'application/json'},signal:controller.signal});if(!response.ok)throw new Error(`Servicio temporalmente no disponible (${response.status}).`);return await response.json()}
+  try{const response=await fetch(url,{headers:{Accept:'application/json'},cache:'no-store',signal:controller.signal});if(!response.ok)throw new Error(`Servicio temporalmente no disponible (${response.status}).`);return await response.json()}
   finally{clearTimeout(timer)}
 }
 const save=()=>{try{localStorage.setItem(STORE_KEY,JSON.stringify(state));return true}catch{const note=byId('storage-note');if(note)note.textContent='El navegador no permite guardar en este modo. Abre la página desde un alojamiento web seguro para conservar los cambios.';return false}};
@@ -77,12 +77,12 @@ function setPublisherUi(authenticated){
 async function loadImperialPosts(){
   const target=byId('imperial-post-list');
   try{
-    const data=await fetchJson('/api/posts');imperialPosts=(Array.isArray(data.posts)?data.posts:[]).map(post=>({id:String(post.id),title:String(post.title||''),category:String(post.category||'NOTICIAS'),content:String(post.content||''),imageUrl:safeUrl(post.imageUrl||''),createdAt:String(post.createdAt||''),source:'YAIZA IMPERIAL',icon:'✦',image:''}));
+    const data=await fetchJson(`/api/posts?fresh=${Date.now()}`);imperialPosts=(Array.isArray(data.posts)?data.posts:[]).map(post=>({id:String(post.id),title:String(post.title||''),category:String(post.category||'NOTICIAS'),content:String(post.content||''),imageUrl:safeUrl(post.imageUrl||''),createdAt:String(post.createdAt||''),source:'YAIZA IMPERIAL',icon:'✦',image:''}));
     renderNews();return true;
   }catch(error){imperialPosts=[];renderNews();if(target){const message=document.createElement('p');message.className='local-note';message.textContent=error?.name==='AbortError'?'La web tardó en cargar sus publicaciones. Actualiza para intentarlo otra vez.':'Las publicaciones propias aún no están disponibles. El editor seguro necesita terminar su configuración.';target.replaceChildren(message)}return false}
 }
 async function checkPublisherSession(){
-  try{const response=await fetch('/api/auth',{headers:{Accept:'application/json'},cache:'no-store'});const data=await response.json();setPublisherUi(Boolean(data.authenticated));setPublisherStatus(data.authenticated?'Sesión privada activa. Ya puedes publicar en la sección que elijas.':data.configured?'Entra con tu clave privada para publicar.':'El editor seguro aún necesita su clave privada de acceso.',data.configured?'':'error')}
+  try{const response=await fetch(`/api/auth?check=${Date.now()}`,{headers:{Accept:'application/json'},cache:'no-store'});const data=await response.json();setPublisherUi(Boolean(data.authenticated));setPublisherStatus(data.authenticated?'Sesión privada activa. Ya puedes publicar en la sección que elijas.':data.configured?'Entra con tu clave privada para publicar.':'El editor seguro aún necesita su clave privada de acceso.',data.configured?'':'error')}
   catch{setPublisherUi(false);setPublisherStatus('El editor seguro todavía no está conectado.','error')}
 }
 function showCategoryLoading(category){const list=byId('news-list');if(!list)return;list.replaceChildren();const message=document.createElement('p');message.className='local-note';message.textContent=`Cargando publicaciones reales de ${category} desde YAIZA.ART.BLOG…`;list.append(message)}
