@@ -1,6 +1,7 @@
 const STORE_KEY='yaiza-imperial-local-v2';
-const DEFAULT_NEWS_LIVE='live:UC7QZIf0dta-XPXsp9Hv4dTw';
-const LEGACY_NEWS_LIVE='ku09JnYKhz0';
+const DEFAULT_NEWS_LIVE='rtve:24h';
+const LEGACY_NEWS_LIVE='live:UC7QZIf0dta-XPXsp9Hv4dTw';
+const LEGACY_NEWS_IDS=new Set([LEGACY_NEWS_LIVE,'ku09JnYKhz0']);
 const defaults={news:window.YAIZA_NEWS||[],stations:[
   {name:'LOS40',url:'https://playerservices.streamtheworld.com/api/livestream-redirect/LOS40.mp3'},
   {name:'Loca FM',url:'https://s3.we4stream.com:2020/stream/locafm'},
@@ -113,12 +114,13 @@ function playRadio(){
   }else{if(audio.src!==station.url)audio.src=station.url;onPlay()}
 }
 function setVideo(id){
-  state.videoId=!id||id===LEGACY_NEWS_LIVE?DEFAULT_NEWS_LIVE:id;save();const frame=byId('news-frame'),video=byId('news-video');
+  state.videoId=!id||LEGACY_NEWS_IDS.has(id)?DEFAULT_NEWS_LIVE:id;save();const frame=byId('news-frame'),video=byId('news-video');
   frame.removeAttribute('src');frame.hidden=true;byId('news-play').hidden=false;video.classList.remove('has-video');video.querySelectorAll(':scope > span,:scope > b').forEach(el=>el.hidden=false);
 }
 function playNews(){
   const choice=state.videoId||DEFAULT_NEWS_LIVE;let source='';
-  if(choice.startsWith('live:'))source=`https://www.youtube.com/embed/live_stream?channel=${encodeURIComponent(choice.slice(5))}&autoplay=1&playsinline=1&rel=0`;
+  if(choice==='rtve:24h')source='https://www.rtve.es/play/videos/directo/canales-lineales/24h/';
+  else if(choice.startsWith('live:'))source=`https://www.youtube.com/embed/live_stream?channel=${encodeURIComponent(choice.slice(5))}&autoplay=1&playsinline=1&rel=0`;
   else source=`https://www.youtube.com/embed/${encodeURIComponent(choice)}?autoplay=1&playsinline=1&rel=0`;
   const frame=byId('news-frame'),video=byId('news-video');frame.src=source;frame.hidden=false;byId('news-play').hidden=true;video.classList.add('has-video');video.querySelectorAll(':scope > span,:scope > b').forEach(el=>el.hidden=true);
 }
